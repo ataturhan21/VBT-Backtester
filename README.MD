@@ -1,5 +1,9 @@
 # VectorBT Backtester
 
+**Live demo:** https://ataturhan21.github.io/VBT-Backtester/ (a recorded run on made-up prices)
+
+Each claim and its proof: [What is proven](docs/what-is-proven.md).
+
 A Jupyter research notebook for exploring vectorized trading signals, historical backtests, and parameter searches with VectorBT and Optuna.
 
 This is research and educational code, not financial advice.
@@ -20,6 +24,16 @@ This is research and educational code, not financial advice.
 | Bayesian search | Optimize stop parameters with Optuna's TPE sampler |
 | Optuna early stopping | Stop a study after a configured interval without improvement |
 
+## Start with 1 command
+
+```bash
+git clone https://github.com/ataturhan21/VBT-Backtester.git
+cd VBT-Backtester
+./start.sh
+```
+
+It needs only [uv](https://docs.astral.sh/uv/getting-started/installation/). It runs the notebook's own cells on made-up prices, without a price download.
+
 ## Run the notebook
 
 1. Clone this repository and open it as your working directory.
@@ -32,7 +46,7 @@ This is research and educational code, not financial advice.
 3. Open `VectorBT Backtest.ipynb` and run the import, data, and signal cells before the backtest sections.
 4. Review each section's cash, position size, fees, stop settings, and optimization budget before executing it.
 
-`requirements.txt` pins NumPy, pandas, Numba, VectorBT, Optuna, and yfinance (used by `vbt.YFData`) at versions with which every code cell ran offline against a synthetic price series; the Yahoo download itself was not exercised. `requirements-checks.txt` separately pins only the dependencies for the focused callback checks below.
+`requirements.txt` pins NumPy, pandas, Numba, VectorBT, Optuna, and yfinance (used by `vbt.YFData`) at the versions that `./start.sh` uses to run the notebook's main cells on made-up prices. The Yahoo download is not part of that check. `requirements-checks.txt` separately pins only the dependencies for the focused callback checks below.
 
 ## Experiment controls
 
